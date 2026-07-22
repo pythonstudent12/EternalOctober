@@ -1,0 +1,54 @@
+.dropdown-cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    margin-bottom: 15px;
+    width: 90%;
+    padding: 8px 0;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    &__img {
+        height: 50px;
+        width: 40px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    &__title {
+        color: var(--text-primary);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.2;
+        margin: 0;
+        flex: 1;
+
+        // Ограничение текста в 1 строку с многоточием
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__quantity {
+        color: var(--text-input);
+        font-size: 14px;
+        font-weight: 500;
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+
+    &__price {
+        color: var(--primary-bg);
+        font-size: 14px;
+        font-weight: 600;
+        flex-shrink: 0;
+
+        sup {
+            margin-top: 2px;
+            font-size: 10px;
+        }
+    }
+}

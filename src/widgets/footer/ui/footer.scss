@@ -1,0 +1,108 @@
+@use 'src/app/styles/breakpoints';
+
+.footer {
+    position: relative;
+    width: 100%;
+    min-height: auto;
+    background: none;
+    padding: 20px 15px;
+    margin-top: -0px; /* Отрицательный отступ, чтобы поднять вверх */
+    z-index: 1; /* Чтобы футер был над контентом при необходимости */
+    &__wrapper {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    &__header {
+        font-size: 13px; /* Уменьшаем шрифт */
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    &__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__list li {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 5px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__list li a {
+        color: var(--text-footer);
+        font-size: 12px; /* Уменьшаем шрифт */
+        text-decoration: none;
+        transition: color 0.2s;
+
+        &:hover {
+            color: var(--primary-bg);
+        }
+    }
+}
+
+/* Планшеты (до 768px) */
+@media (max-width: breakpoints.$md) {
+    .footer {
+        padding: 10px 12px;
+        // transform: translateY(-20px);
+
+        &__wrapper {
+            gap: 15px;
+            justify-content: center; /* Центрируем на мобильных */
+        }
+
+        &__header {
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        &__list li a {
+            font-size: 11px;
+        }
+
+        &__list li {
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+    }
+}
+
+/* Очень маленькие экраны (до 480px) */
+@media (max-width: 480px) {
+    .footer {
+        padding: 10px 12px;
+
+        &__wrapper {
+            flex-direction: column; /* Вертикальное расположение */
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        &__header {
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        &__list li {
+            justify-content: center;
+            gap: 3px;
+            margin-bottom: 3px;
+        }
+
+        &__list li a {
+            font-size: 10px;
+        }
+    }
+}

@@ -1,0 +1,199 @@
+.privacy-policy {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.order-form {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.agreement-container {
+    padding: 20px 30px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    line-height: 1.5;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.agreement-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.agreement-title-main {
+    font-weight: bold;
+    font-size: 20px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.agreement-title-sub {
+    font-size: 16px;
+    color: #555;
+}
+
+.agreement-content {
+    text-align: justify;
+    max-width: 700px;
+    margin: 0 auto;
+}
+.agreement-list > li {
+    counter-increment: item;
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.agreement-list > li::before {
+    content: counter(item) '.';
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    color: var(--primary-color, #870000);
+}
+
+.agreement-list li p {
+    margin: 0 0 10px 0;
+    text-align: justify;
+}
+
+.dash-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 15px 0;
+}
+
+.dash-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+}
+
+.dash-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color, #870000);
+}
+
+.purposes {
+    margin: 15px 0;
+}
+
+.purposes p {
+    margin-bottom: 8px;
+    text-align: justify;
+    padding-left: 0;
+}
+
+.purposes p:last-child {
+    margin-bottom: 0;
+}
+
+.empty-line {
+    height: 10px;
+    display: block;
+}
+
+/* Стили для нумерованного списка */
+.agreement-list {
+    counter-reset: item;
+}
+
+.agreement-list > li {
+    counter-increment: item;
+    position: relative;
+    padding-left: 25px;
+}
+
+.agreement-list > li::before {
+    content: counter(item) '.';
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* Убираем стандартную нумерацию ol */
+.agreement-list {
+    list-style: none;
+}
+
+/* ============================================ */
+/* МОБИЛЬНАЯ ВЕРСИЯ (до 768px) */
+/* ============================================ */
+@media (max-width: 768px) {
+    .privacy-policy {
+        margin: 0;
+        padding: 0;
+    }
+
+    .agreement-container {
+        padding: 15px 10px;
+        margin: 0;
+    }
+
+    .agreement-list {
+        padding-left: 15px !important;
+    }
+
+    .agreement-list > li {
+        padding-left: 20px !important;
+    }
+
+    .dash-list {
+        padding-left: 10px !important;
+    }
+}
+
+/* ============================================ */
+/* ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (до 480px) */
+/* ============================================ */
+@media (max-width: 480px) {
+    .privacy-policy {
+        margin-left: -25px; /* Сдвиг влево */
+        width: calc(100% + 10px); /* Компенсация ширины */
+    }
+
+    .agreement-container {
+        padding: 12px 15px;
+    }
+
+    .agreement-title-main {
+        font-size: 16px;
+    }
+
+    .agreement-title-sub {
+        font-size: 12px;
+    }
+
+    .agreement-list > li {
+        padding-left: 22px;
+        font-size: 12px;
+    }
+
+    .agreement-list li p {
+        font-size: 12px;
+    }
+
+    .dash-list li {
+        font-size: 12px;
+    }
+
+    .purposes p {
+        font-size: 12px;
+    }
+}

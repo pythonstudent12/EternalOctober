@@ -1,0 +1,510 @@
+@use 'src/app/styles/breakpoints';
+
+.cart {
+    &__list {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 20px 40px;
+        margin-top: 15px;
+        margin-bottom: 50px;
+        margin-left: -30px;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    &__col-header {
+        color: var(--text-primary);
+        font-size: 17px;
+        font-weight: normal;
+        text-align: start;
+
+        &:first-child {
+            flex: 1;
+        }
+
+        &:nth-child(2) {
+            min-width: 100px;
+            text-align: center;
+        }
+
+        &:last-child {
+            min-width: 150px;
+            text-align: left;
+        }
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    &__col {
+        display: flex;
+        align-items: center;
+
+        &-main {
+            flex: 1;
+        }
+
+        &-price {
+            min-width: 100px;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        &-actions {
+            min-width: 150px;
+            flex-direction: column;
+            gap: 5px;
+        }
+    }
+
+    &__label {
+        color: var(--text-primary);
+        font-size: 14px;
+        font-weight: 500;
+        display: none;
+    }
+
+    &__col-link {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        &:hover {
+            cursor: pointer;
+        }
+
+        &:hover .cart__title {
+            color: var(--primary-bg);
+        }
+    }
+
+    &__title {
+        color: var(--text-primary);
+        font-size: 14px;
+        margin: 0;
+        word-break: break-word;
+    }
+
+    &__price {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    &__img {
+        height: 120px;
+        width: auto;
+        flex-shrink: 0;
+    }
+
+    &__actions-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    &__quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    &__quantity {
+        margin: 0 5px;
+        color: var(--black);
+        min-width: 20px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    &__button {
+        border-radius: 4px;
+        font-size: 20px;
+        text-align: center;
+        text-decoration: none;
+        vertical-align: middle;
+        white-space: nowrap;
+        outline: none;
+        background-color: transparent;
+        padding: 5px 10px;
+        cursor: pointer;
+        transition: all 0.2s linear;
+        border: 1px solid transparent;
+        flex-shrink: 0;
+
+        &:active {
+            transform: scale(0.95);
+        }
+    }
+
+    .button_theme_change {
+        border: 1px solid var(--primary-bg);
+        background-color: transparent;
+        color: var(--primary-bg);
+        min-width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+            background-color: var(--primary-bg);
+            color: var(--white);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    }
+
+    .button_theme_remove {
+        border: 1px solid var(--red);
+        background-color: transparent;
+        color: var(--red);
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+
+        &:hover {
+            background-color: var(--red);
+            color: var(--white);
+        }
+    }
+
+    &__elm-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-primary);
+        margin-top: 30px;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    &__footer {
+        // display: flex;
+        // justify-content: space-between;
+        // align-items: center;
+        margin-top: 20px;
+        padding: 0 20px;
+        margin-left: -40px;
+    }
+
+    &__order-button {
+        .cart-preview__button {
+            padding: 12px 24px;
+            font-size: 16px;
+        }
+    }
+
+    &__total {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    &__total-label {
+        color: var(--text-primary);
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    &__total-price {
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--primary-bg);
+    }
+}
+
+/* ============================================ */
+/* ПЛАНШЕТЫ (до 768px) */
+/* ============================================ */
+@media (max-width: breakpoints.$md) {
+    .cart {
+        &__header {
+            display: none;
+        }
+
+        &__list {
+            // padding: 15px 20px;
+            margin-bottom: 30px;
+        }
+
+        &__footer {
+            flex-direction: column;
+            gap: 20px;
+            align-items: flex-end;
+            padding: 0 15px;
+        }
+
+        &__order-button {
+            width: 60%;
+
+            .cart-preview__button {
+                width: 100%;
+                padding: 14px 24px;
+            }
+        }
+
+        &__total {
+            width: 100%;
+            justify-content: space-between;
+            padding-top: 15px;
+            // border-top: 1px solid var(--border);
+        }
+
+        &__total-label {
+            font-size: 16px;
+        }
+
+        &__total-price {
+            font-size: 18px;
+        }
+
+        &__label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+    }
+}
+
+/* ============================================ */
+/* МОБИЛЬНЫЕ УСТРОЙСТВА (до 576px) */
+/* ============================================ */
+@media (max-width: breakpoints.$sm) {
+    .cart {
+        &__list {
+            // padding: 12px 15px;
+            margin-bottom: 25px;
+        }
+
+        &__item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        &__col {
+            width: 100%;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+
+            &-main {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            &-price,
+            &-actions {
+                border-top: 1px solid rgba(0, 0, 0, 0.1);
+                padding-top: 12px;
+                margin-top: 4px;
+            }
+        }
+
+        &__col-link {
+            flex: 1;
+            gap: 12px;
+        }
+
+        &__label {
+            min-width: 70px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        &__title {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        &__price {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        &__img {
+            height: 80px;
+            width: auto;
+        }
+
+        &__actions-wrapper {
+            justify-content: flex-end;
+            flex: 1;
+            gap: 12px;
+        }
+
+        &__quantity-controls {
+            gap: 8px;
+        }
+
+        &__quantity {
+            font-size: 14px;
+            min-width: 25px;
+        }
+
+        &__button {
+            padding: 4px 8px;
+            font-size: 18px;
+        }
+
+        .button_theme_change {
+            min-width: 32px;
+            height: 32px;
+            font-size: 18px;
+        }
+
+        .button_theme_remove {
+            width: 32px;
+            height: 32px;
+            font-size: 20px;
+        }
+
+        &__footer {
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        &__order-button .cart-preview__button {
+            padding: 12px 20px;
+            font-size: 15px;
+        }
+
+        &__total-label {
+            font-size: 15px;
+        }
+
+        &__total-price {
+            font-size: 17px;
+        }
+
+        &__elm-empty {
+            font-size: 14px;
+            padding: 30px 15px;
+        }
+    }
+}
+
+/* ============================================ */
+/* ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (до 375px) */
+/* ============================================ */
+@media (max-width: 375px) {
+    .cart {
+        &__list {
+            padding: 10px 12px;
+        }
+
+        &__item {
+            gap: 10px;
+            padding: 12px 0;
+        }
+
+        &__col-link {
+            gap: 10px;
+        }
+
+        &__img {
+            height: 70px;
+        }
+
+        &__title {
+            font-size: 12px;
+        }
+
+        &__label {
+            min-width: 60px;
+            font-size: 12px;
+        }
+
+        &__price {
+            font-size: 14px;
+        }
+
+        &__quantity {
+            font-size: 13px;
+            min-width: 20px;
+        }
+
+        .button_theme_change {
+            min-width: 28px;
+            height: 28px;
+            font-size: 16px;
+        }
+
+        .button_theme_remove {
+            width: 28px;
+            height: 28px;
+            font-size: 18px;
+        }
+
+        &__order-button .cart-preview__button {
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        &__total-label {
+            font-size: 14px;
+        }
+
+        &__total-price {
+            font-size: 16px;
+        }
+    }
+}
+
+/* ============================================ */
+/* ДОПОЛНИТЕЛЬНЫЕ УЛУЧШЕНИЯ ДЛЯ СЕНСОРНЫХ УСТРОЙСТВ */
+/* ============================================ */
+@media (hover: none) and (pointer: coarse) {
+    .cart {
+        &__button {
+            &:hover {
+                background-color: transparent;
+            }
+
+            &:active {
+                transform: scale(0.95);
+            }
+        }
+
+        .button_theme_change {
+            &:active {
+                background-color: var(--primary-bg);
+                color: var(--white);
+            }
+        }
+
+        .button_theme_remove {
+            &:active {
+                background-color: var(--red);
+                color: var(--white);
+            }
+        }
+
+        &__col-link:active .cart__title {
+            color: var(--primary-bg);
+        }
+    }
+}

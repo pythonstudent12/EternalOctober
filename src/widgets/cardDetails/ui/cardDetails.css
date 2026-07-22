@@ -1,0 +1,394 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.cardP {
+    background: var(--card-bg-color);
+    border: 3px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    max-width: 650px; /* Увеличенная ширина */
+    max-height: 95vh;
+
+    width: 100%;
+    position: relative;
+    box-shadow: 0 0 30px rgba(137, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto; /* Скролл при переполнении */
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) transparent;
+}
+
+.cardP::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cardP::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.cardP::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 3px;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.cardP::-webkit-scrollbar-thumb:hover {
+    opacity: 1;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.close-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* КОНТЕЙНЕР ДЛЯ КАРУСЕЛИ */
+.main-image-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+/* Контейнер для основного изображения */
+.carousel-container {
+    position: relative;
+    width: 450px;
+    height: 330px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 15px var(--shadow-color);
+}
+
+/* Контейнер для изображения с лупой */
+.image-zoom-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+    transition: all 0.3s ease;
+}
+
+/* Основное изображение (вертикальное) */
+.card-detail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+/* Эффект увеличения */
+.image-zoom-wrapper.zoomed {
+    cursor: zoom-out;
+}
+
+.image-zoom-wrapper.zoomed .card-detail-image {
+    transform: scale(2.5);
+}
+
+/* Кнопки навигации */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+    background: var(--primary-color);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-prev {
+    left: 15px;
+}
+
+.carousel-next {
+    right: 15px;
+}
+
+/* Индикатор */
+.carousel-indicator {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    z-index: 5;
+}
+
+/* Контейнер для миниатюр (снизу) */
+.thumbnails-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+    border-top: 1px solid rgba(90, 62, 43, 0.3);
+    margin-top: 10px;
+}
+
+.carousel-thumbnails {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding: 10px;
+}
+
+/* Миниатюры (вертикальные) */
+.thumbnail {
+    width: 40px;
+    height: 60px;
+    object-fit: cover;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.thumbnail:hover {
+    opacity: 0.9;
+    border-color: var(--border-color);
+}
+
+.thumbnail.active {
+    opacity: 1;
+    border-color: var(--highlight-color);
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(255, 144, 0, 0.5);
+}
+
+/* АНИМАЦИИ */
+@keyframes lensPulse {
+    0% {
+        box-shadow:
+            0 0 20px rgba(255, 144, 0, 0.5),
+            inset 0 0 20px rgba(255, 144, 0, 0.2);
+    }
+    100% {
+        box-shadow:
+            0 0 30px rgba(255, 144, 0, 0.7),
+            inset 0 0 25px rgba(255, 144, 0, 0.3);
+    }
+}
+
+/* ИНФОРМАЦИЯ О ТОВАРЕ */
+.card-info-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-title-section {
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px; /* Уменьшено с 15px */
+    margin-bottom: 5px;
+}
+
+.card-detail-title {
+    color: var(--highlight-color);
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px var(--shadow-color);
+}
+
+.card-detail-number {
+    color: var(--text-color);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.card-description-section {
+    margin-bottom: 6px;
+}
+
+.section-heading {
+    color: var(--highlight-color);
+    font-size: 1rem;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.card-detail-description {
+    color: var(--text-color);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: justify;
+}
+
+.card-meta-section {
+    gap: 6px; /* Уменьшено с 8px */
+    margin-bottom: 10px; /* Уменьшено с 15px */
+}
+
+.meta-item {
+    padding: 3px 0; /* Уменьшено с 5px */
+}
+
+.meta-label {
+    color: var(--text-color);
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.meta-value {
+    color: var(--text-color);
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.card-purchase-section {
+    padding: 12px; /* Уменьшено с 15px */
+    margin-top: auto; /* Прижимает к низу */
+}
+
+.price-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.price-label {
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.card-detail-price {
+    color: var(--highlight-color);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 768px) {
+    .carousel-container {
+        width: 60%;
+        max-width: 250px;
+    }
+
+    .thumbnail {
+        width: 30px;
+        height: 45px;
+    }
+
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+
+    .cardP {
+        max-width: 90%;
+        padding: 15px;
+        max-height: 90vh;
+    }
+
+    .card-detail-title {
+        font-size: 1.3rem;
+    }
+
+    .zoom-lens {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-container {
+        width: 70%;
+        max-width: 200px;
+    }
+
+    .thumbnail {
+        width: 25px;
+        height: 38px;
+    }
+
+    .carousel-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .carousel-indicator {
+        font-size: 0.75rem;
+        padding: 4px 12px;
+        bottom: 10px;
+    }
+
+    .cardP {
+        max-width: 95%;
+        padding: 12px;
+        max-height: 95vh;
+    }
+
+    .card-detail-title {
+        font-size: 1.2rem;
+    }
+
+    .card-info-container {
+        gap: 12px;
+    }
+}
