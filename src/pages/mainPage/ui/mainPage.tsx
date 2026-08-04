@@ -60,15 +60,17 @@ export const MainPage = () => {
                     <br />
                     <em className='game-icon game-icon-fairy-wings' />
                     <br />
-                    <b>Dancing bears, painted wings</b>
+                    <Link to='main' className='link-main'>
+                        Bestiarium
+                    </Link>
                     <br />
                     <span>• • •</span>
                     <br />
                     <div className='normaltext'>
                         <br />
-                        <Link style={{ display: 'contents' }} to='main'>
-                            <i>...галерея</i>
-                        </Link>
+                        {/* <Link style={{ display: 'contents' }} to='main'>
+                            <i>Галерея Артефактов</i>
+                        </Link> */}
 
                         <br />
                         <strong>
@@ -78,17 +80,18 @@ export const MainPage = () => {
                             Октябрь
                         </strong>
                         <br />
-                        <Link style={{ display: 'contents' }} to='main'>
+                        {/* <Link style={{ display: 'contents' }} to='main'>
                             <i>Parfum</i>
-                        </Link>
+                        </Link> */}
 
                         <br />
                     </div>
                     <br />
                     <span>• • •</span>
-                    <br />
-                    <b>Things I almost remember</b>
-                    <br />
+
+                    <Link to='main' className='link-main-lower'>
+                        Галерея артефактов
+                    </Link>
                 </div>
                 <br />
                 <div className='bcbox bcbox3' />

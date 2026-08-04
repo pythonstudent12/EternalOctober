@@ -79,6 +79,42 @@
     z-index: 100;
 }
 
+.link-main {
+    font: 600 1.9rem var(--f-titles);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    /* font-style: italic; */
+
+    &:hover {
+        opacity: 0.8;
+        transform: scale(1.1);
+        color: red !important;
+    }
+
+    &:active {
+        color: red !important;
+    }
+}
+
+.link-main-lower {
+    font: 600 1.9rem var(--f-deco);
+    text-transform: lowercase;
+    letter-spacing: 2px;
+    color: #fff;
+    font-style: italic;
+
+    &:hover {
+        opacity: 0.8;
+        transform: scale(1.1);
+        color: red !important;
+    }
+
+    &:active {
+        color: red !important;
+    }
+}
+
 /* тут надо работать */
 .saoirse {
     width: 100%;
@@ -176,7 +212,7 @@
                 font: 600 1.9rem var(--f-deco);
                 text-transform: lowercase;
                 letter-spacing: 2px;
-                color: #32cd32;
+                color: #fff;
                 font-style: italic;
             }
             & > em {
@@ -212,11 +248,25 @@
             }
             & .normaltext {
                 gap: 4px;
-                & strong {
-                    /* вот тут вечный октябрь */
+
+                .title-link {
                     font: 800 100px var(--f-body);
                     line-height: 80%;
-                    color: #32cd32;
+                    color: #fff;
+                    text-shadow: 2px 2px 0px #2b2b2b;
+                    -webkit-text-stroke: 1px var(--group-75);
+                    text-decoration: none;
+                    display: inline-block;
+
+                    &:hover {
+                        opacity: 0.8;
+                    }
+                }
+                & strong {
+                    /* вот тут вечный октябрь */
+                    font: 800 50px var(--f-body);
+                    line-height: 80%;
+                    color: #fff;
                     text-shadow: 2px 2px 0px #2b2b2b;
                     -webkit-text-stroke: 1px var(--group-75);
                     & br {
@@ -226,12 +276,13 @@
                 & i {
                     /* тут мелкие кнопки */
                     text-transform: uppercase;
-                    font: 800 11px var(--f-body);
+                    font: 800 14px var(--f-body);
                     position: relative;
-                    border: 1px solid #ffffff12;
+                    /* border: 1px solid #dd0b0bf8; */
                     line-height: 100%;
                     padding: 4px;
-                    color: var(--text);
+                    color: #fd1d1d;
+                    /* --dark-red: #a00c3d; */
                     &:first-of-type {
                         align-self: start;
                         left: 100px;
@@ -241,6 +292,26 @@
                         align-self: end;
                         right: 50px;
                         margin-top: 5px;
+                    }
+                }
+                & a {
+                    font: 600 1.9rem var(--f-deco);
+                    text-transform: lowercase;
+                    letter-spacing: 2px;
+                    color: #fff;
+                    font-style: italic;
+                    text-decoration: none;
+                    display: inline-block;
+                    transition: all 0.3s ease;
+
+                    &:hover {
+                        opacity: 0.8;
+                        transform: scale(1.05);
+                        color: #fff;
+                    }
+
+                    &:active {
+                        color: red !important;
                     }
                 }
             }
@@ -771,7 +842,6 @@
         border: none;
     }
 
-    /* Остальные мобильные стили остаются без изменений... */
     .saoirse .bigcover > img {
         position: absolute;
         top: 0;
@@ -857,12 +927,29 @@
         color: #fff;
     }
 
+    /* ===== НОВЫЕ СТИЛИ ДЛЯ УМЕНЬШЕНИЯ ССЫЛОК ===== */
+
+    /* Уменьшаем "Bestiarium" */
+    .saoirse .bigcover .textcont .link-main {
+        font-size: 1rem !important;
+        letter-spacing: 1px;
+    }
+
+    /* Уменьшаем "Вечный Октябрь" */
     .saoirse .bigcover .textcont .normaltext strong {
-        font-size: clamp(24px, 8vw, 40px) !important;
+        font-size: clamp(20px, 6vw, 32px) !important;
         line-height: 1.1;
         margin: 5px auto;
-        color: #32cd32;
+        color: #fff;
     }
+
+    /* Уменьшаем "Галерея артефактов" */
+    .saoirse .bigcover .textcont .link-main-lower {
+        font-size: 1rem !important;
+        letter-spacing: 1px;
+    }
+
+    /* ===== КОНЕЦ НОВЫХ СТИЛЕЙ ===== */
 
     .saoirse .bigcover .textcont > span {
         font-size: 1.2rem;
