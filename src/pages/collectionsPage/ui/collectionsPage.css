@@ -59,6 +59,7 @@
     position: absolute;
     z-index: 4;
     padding: 8px;
+    display: none;
 }
 
 .products-grid p {

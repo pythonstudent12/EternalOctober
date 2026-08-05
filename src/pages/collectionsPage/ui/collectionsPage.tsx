@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 
+import pic from '../img/pic.jpg'
+
 import './collectionsPage.css'
 
 interface Product {
@@ -16,10 +18,8 @@ const productsData: Product[] = [
         id: 1,
         name: 'Коллекция яды',
         price: 130,
-        imageFront:
-            'https://upload.wikimedia.org/wikipedia/commons/2/22/King_of_spades2.svg',
-        imageBack:
-            'https://upload.wikimedia.org/wikipedia/commons/2/22/King_of_spades2.svg',
+        imageFront: pic,
+        imageBack: pic,
     },
     {
         id: 2,
